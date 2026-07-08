@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova System — Estimateur Intelligent d'Incidents</title>
+    <link rel="stylesheet" href="./styles/bootstrap-5.0.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <canvas id="bgCanvas"></canvas>
+
+    <section class="h-100 w-100 d-flex flex-column min-vh-100 position-relative">
+        
+        <nav class="navbar navbar-expand-lg sticky-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#"><span class="nova">Nova</span> System Smart Incident Estimator</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0" id="navTabs">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-tab="home">Accueil</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-tab="dataset">Données</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-tab="estimation">Estimation</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="flex-grow-1 position-relative" style="z-index: 2;" id="mainContent">
+
+            <!-- ACCUEIL -->
+            <div class="tab-pane active" id="tab-home">
+                <div class="container py-5">
+                    <div class="row align-items-center min-vh-75">
+                        <div class="col-lg-7">
+                            <h1 class="fw-bold mb-3">Estimation <span class="highlight">Intelligente</span> d'Incidents</h1>
+                            <p class="lead mb-4">Transformez les activités suspectes en renseignements exploitables. Nova System utilise la régression linéaire pour prédire les incidents de sécurité confirmés.</p>
+                            <div class="d-flex flex-wrap gap-3 mb-5">
+                                <button class="btn btn-primary px-4" onclick="changerOnglet('estimation')">Faire une Estimation</button>
+                                <button class="btn btn-outline px-4" onclick="changerOnglet('dataset')">Voir les Données</button>
+                            </div>
+                            <div class="d-flex gap-5">
+                                <div>
+                                    <div class="fw-bold h3" id="onbord-estim"></div>
+                                    <div class="small text-muted">Échantillons</div>
+                                </div>
+                                <div>
+                                    <div class="fw-bold h3">2</div>
+                                    <div class="small text-muted">Variables</div>
+                                </div>
+                                <div>
+                                    <div class="fw-bold h3">Supervisé</div>
+                                    <div class="small text-muted">Apprentissage</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="card team-card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fw-bold">La team</span>
+                                        <span class="badge badge-hack">Hackathon 2026</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h3 class="card-title mb-3">Innovator</h3>
+                                    <p class="text-muted mb-4">Apprentissage supervisé pour la prédiction d'incidents.</p>
+                                    <h6 class="fw-bold mb-3">Membres de l'Équipe</h6>
+                                    <div class="member">Abdul-Wahab AMOUSSA</div>
+                                    <div class="member">Elysée CODO</div>
+                                    <div class="member">Esmirada METOGBE</div>
+                                    <div class="member">Ezechiel ABOTA</div>
+                                    <div class="member">Josué ADJOGNON</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="container py-5">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card feature-card h-100">
+                                <div class="card-body text-center">
+                                    <div class="feature-line"></div>
+                                    <h5 class="card-title">Le Problème</h5>
+                                    <p class="text-muted small">Nova Systems reçoit des alertes de sécurité. Certaines sont de vrais incidents, d'autres des activités suspectes.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card feature-card h-100">
+                                <div class="card-body text-center">
+                                    <div class="feature-line"></div>
+                                    <h5 class="card-title">La Solution</h5>
+                                    <p class="text-muted small">Régression linéaire sur 15 observations. Entrée : activités suspectes. Sortie : incidents confirmés.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card feature-card h-100">
+                                <div class="card-body text-center">
+                                    <div class="feature-line"></div>
+                                    <h5 class="card-title">L'Impact</h5>
+                                    <p class="text-muted small">Décision rapide, ressources optimisées, réponse réduite pour les équipes SOC.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DONNÉES -->
+            <div class="tab-pane" id="tab-dataset">
+                <div class="container py-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2>Données d'Entraînement</h2>
+                            <p class="text-muted">15 observations historiques du SOC de Nova Systems.</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" id="openAddFormBtn">+ Ajouter</button>
+                    </div>
+
+                    <div id="addRecordForm" class="card mb-4" style="display: none;">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Nouvelle Observation</h5>
+                            <div class="row g-3 align-items-end">
+                                <div class="col-md-4">
+                                    <label class="form-label">Identifiant</label>
+                                    <input type="text" class="form-control" id="newSampleId" readonly>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Activités Suspectes (x)</label>
+                                    <input type="number" class="form-control" id="newSuspicious">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Incidents Confirmés (y)</label>
+                                    <input type="number" class="form-control" id="newConfirmed">
+                                </div>
+                                <div class="col-12 d-flex gap-2">
+                                    <button class="btn btn-primary btn-sm" id="saveRecordBtn">Enregistrer</button>
+                                    <button class="btn btn-outline btn-sm" id="cancelAddBtn">Annuler</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="datasetTable">
+                            <thead>
+                                <tr>
+                                    <th>Identifiant</th>
+                                    <th>Activités Suspectes (x)</th>
+                                    <th>Incidents Confirmés (y)</th>
+                                    <th>Ratio (y/x)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="row g-3 mt-4">
+                        <div class="col-md-4">
+                            <div class="stat-card text-center p-3">
+                                <div class="text-muted small">Moyenne de x</div>
+                                <div class="fw-bold h4" id="meanX">—</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card text-center p-3">
+                                <div class="text-muted small">Moyenne de y</div>
+                                <div class="fw-bold h4" id="meanY">—</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card text-center p-3">
+                                <div class="text-muted small">Corrélation</div>
+                                <div class="fw-bold h4" id="correlation">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ESTIMATION -->
+            <div class="tab-pane" id="tab-estimation">
+                <div class="container py-5">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <h2>Estimation d'Incidents</h2>
+                            <p class="text-muted mb-4">Saisissez le nombre d'activités suspectes pour prédire les incidents confirmés.</p>
+                            
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Paramètres d'Entrée</h5>
+                                    <div class="mb-3">
+                                        <label class="form-label">Activités Suspectes Détectées (x)</label>
+                                        <input type="number" class="form-control form-control-lg" id="estSuspicious" min="0" placeholder="Ex: 45">
+                                    </div>
+                                    <button class="btn btn-primary w-100 py-2" id="runEstimationBtn">
+                                        Estimer
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="fw-bold mb-2">Équation du Modèle</h6>
+                                    <code class="equation" id="equationDisplay">y = [pente] · x + [ordonnée]</code>
+                                    <p class="text-muted small mt-2 mb-0">Régression linéaire — Apprentissage supervisé</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-7">
+                            <div class="card h-100 result-card">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center mb-4">Résultat de l'Estimation</h5>
+                                    <div id="estimationOutput">
+                                        <div class="text-center py-5">
+                                            <div class="text-muted mb-3">Saisissez une valeur et cliquez sur Estimer</div>
+                                            <div class="result-placeholder">—</div>
+                                            <div class="text-muted small">incidents confirmés prédits</div>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div id="errorDisplay" class="text-center text-muted small mb-3"></div>
+                                    <h6 class="fw-bold mb-3">Référence Rapide</h6>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <div class="ref-card text-center p-2">
+                                                <div class="text-muted small">Entrée (x)</div>
+                                                <div class="fw-bold" id="quickX">—</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="ref-card text-center p-2">
+                                                <div class="text-muted small">Prédiction (y)</div>
+                                                <div class="fw-bold" id="quickY">—</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-center" id="quickError"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        
+        <footer class="mt-auto">
+            <div class="container py-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center">
+                    <span class="text-muted small">© 2026 Nova System — Projet Hackathon par Innovator</span>
+                    <span class="text-muted small">Apprentissage Supervisé • Régression Linéaire</span>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <script src="./styles/bootstrap-5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/view.js"></script>
+    <script src="js/estimator.js"></script>
+    <script src="js/animation.js"></script>
+</body>
+</html>
